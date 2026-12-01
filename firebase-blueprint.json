@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public Roblox creator profile without PII, storing level, XP, ForgeCoins, and earned achievement badges.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the creator" },
+        "displayName": { "type": "string" },
+        "handle": { "type": "string" },
+        "bio": { "type": "string" },
+        "avatarPreset": { "type": "string", "enum": ["KNIGHT", "CYBER", "TYCOON", "BUILDER"] },
+        "level": { "type": "integer" },
+        "xp": { "type": "integer" },
+        "forgeCoins": { "type": "integer" },
+        "badges": { "type": "array", "description": "Up to 15 earned badge identifiers" },
+        "gamesPublishedCount": { "type": "integer" },
+        "searchable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Written via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "handle", "bio", "avatarPreset", "level", "xp", "forgeCoins", "badges", "gamesPublishedCount", "searchable", "createdAt", "updatedAt"]
+    },
+    "FriendLink": {
+      "title": "FriendLink",
+      "description": "Confirmed friend record under a user's friends subcollection.",
+      "type": "object",
+      "properties": {
+        "friendId": { "type": "string" },
+        "friendName": { "type": "string" },
+        "friendHandle": { "type": "string" },
+        "friendAvatar": { "type": "string" },
+        "statusLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["friendId", "friendName", "friendHandle", "friendAvatar", "statusLabel", "createdAt", "updatedAt"]
+    },
+    "EncryptedBackupRecord": {
+      "title": "EncryptedBackupRecord",
+      "description": "AES-256-GCM zero-knowledge encrypted user data snapshot.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "algorithm": { "type": "string" },
+        "saltBase64": { "type": "string" },
+        "ivBase64": { "type": "string" },
+        "ciphertextBase64": { "type": "string" },
+        "checksumSha256": { "type": "string" },
+        "itemCount": { "type": "integer" },
+        "payloadBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "algorithm", "saltBase64", "ivBase64", "ciphertextBase64", "checksumSha256", "itemCount", "payloadBytes", "createdAt", "updatedAt"]
+    },
+    "SyncDeviceRecord": {
+      "title": "SyncDeviceRecord",
+      "description": "Cross-platform sync registration for Android, Roblox Studio, Web Hub, and Desktop.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deviceName": { "type": "string" },
+        "platformType": { "type": "string", "enum": ["ANDROID", "ROBLOX_STUDIO", "WEB_HUB", "DESKTOP"] },
+        "syncStatus": { "type": "string", "enum": ["SYNCED", "SYNCING", "OFFLINE_QUEUED"] },
+        "syncVersion": { "type": "integer" },
+        "lastSyncLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deviceName", "platformType", "syncStatus", "syncVersion", "lastSyncLabel", "createdAt", "updatedAt"]
+    },
+    "GameProject": {
+      "title": "GameProject",
+      "description": "User-designed Roblox game blueprint with scene nodes, mechanics, and Luau snippet.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "genre": { "type": "string", "enum": ["OBBY", "TYCOON", "RPG", "SIMULATOR", "ARENA", "HORROR"] },
+        "thumbnailKey": { "type": "string", "enum": ["CYBER", "TYCOON", "SKYWORLD"] },
+        "maxPlayers": { "type": "integer" },
+        "mechanics": { "type": "array" },
+        "sceneNodes": { "type": "array" },
+        "luauPreview": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "moderationStatus": { "type": "string", "enum": ["ACTIVE", "UNDER_REVIEW", "SUSPENDED"] },
+        "votesCount": { "type": "integer" },
+        "improvementsCount": { "type": "integer" },
+        "playsCount": { "type": "integer" },
+        "forkedFromId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "summary", "genre", "thumbnailKey", "maxPlayers", "mechanics", "sceneNodes", "luauPreview", "visibility", "moderationStatus", "votesCount", "improvementsCount", "playsCount", "forkedFromId", "createdAt", "updatedAt"]
+    },
+    "GameVote": {
+      "title": "GameVote",
+      "description": "Per-user community vote on a game project.",
+      "type": "object",
+      "properties": {
+        "voterId": { "type": "string" },
+        "gameId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["voterId", "gameId", "rating", "createdAt", "updatedAt"]
+    },
+    "GameImprovement": {
+      "title": "GameImprovement",
+      "description": "Community improvement proposal / patch suggestion on a game project.",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string" },
+        "gameOwnerId": { "type": "string" },
+        "gameVisibility": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "category": { "type": "string", "enum": ["GAMEPLAY", "OPTIMIZATION", "UI_UX", "BUGFIX"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PROPOSED", "REVIEWING", "APPLIED", "REJECTED"] },
+        "upvotes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "gameOwnerId", "gameVisibility", "authorId", "authorName", "category", "title", "description", "status", "upvotes", "createdAt", "updatedAt"]
+    },
+    "GameAnalyticsMetric": {
+      "title": "GameAnalyticsMetric",
+      "description": "Developer telemetry and retention/revenue metric entry for a game.",
+      "type": "object",
+      "properties": {
+        "gameId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "dayLabel": { "type": "string" },
+        "dau": { "type": "integer" },
+        "avgSessionMinutes": { "type": "integer" },
+        "retentionD1Percent": { "type": "integer" },
+        "forgeCoinRevenue": { "type": "integer" },
+        "crashRateTenths": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gameId", "ownerId", "dayLabel", "dau", "avgSessionMinutes", "retentionD1Percent", "forgeCoinRevenue", "crashRateTenths", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Peer friend invitation between creators.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "receiverId": { "type": "string" },
+        "receiverName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["PENDING", "ACCEPTED", "DECLINED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderHandle", "receiverId", "receiverName", "participantUids", "status", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "Public lobby or private direct chat channel.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "accessScope": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "topic", "accessScope", "ownerId", "memberUids", "lastMessageText", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "In-game / channel chat message with denormalized scope metadata.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "roomAccessScope": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "flagged": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomAccessScope", "memberUids", "senderId", "senderName", "text", "flagged", "createdAt", "updatedAt"]
+    },
+    "SecureTrade": {
+      "title": "SecureTrade",
+      "description": "Escrow-backed two-step confirmed P2P creator asset trade.",
+      "type": "object",
+      "properties": {
+        "initiatorId": { "type": "string" },
+        "initiatorName": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "recipientName": { "type": "string" },
+        "participantUids": { "type": "array" },
+        "offeredAssetTitle": { "type": "string" },
+        "requestedAssetTitle": { "type": "string" },
+        "escrowForgeCoins": { "type": "integer" },
+        "initiatorConfirmed": { "type": "boolean" },
+        "recipientConfirmed": { "type": "boolean" },
+        "escrowHash": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "LOCKED", "COMPLETED", "CANCELLED", "DISPUTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["initiatorId", "initiatorName", "recipientId", "recipientName", "participantUids", "offeredAssetTitle", "requestedAssetTitle", "escrowForgeCoins", "initiatorConfirmed", "recipientConfirmed", "escrowHash", "status", "createdAt", "updatedAt"]
+    },
+    "CloudAsset": {
+      "title": "CloudAsset",
+      "description": "Deduplicated and compressed cloud asset metadata for server cost optimization.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "title": { "type": "string" },
+        "assetType": { "type": "string", "enum": ["MESH_3D", "TEXTURE_PBR", "AUDIO_SFX", "LUAU_MODULE"] },
+        "sha256Hash": { "type": "string" },
+        "originalSizeKb": { "type": "integer" },
+        "compressedSizeKb": { "type": "integer" },
+        "compressionCodec": { "type": "string", "enum": ["DRACO", "WEBP", "OGG", "MINIFIED_LUAU"] },
+        "storageTier": { "type": "string", "enum": ["HOT_EDGE", "WARM_CDN", "COLD_ARCHIVE"] },
+        "deduplicatedHits": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["SHARED", "PRIVATE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "title", "assetType", "sha256Hash", "originalSizeKb", "compressedSizeKb", "compressionCodec", "storageTier", "deduplicatedHits", "visibility", "createdAt", "updatedAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Community moderation report for games, chat messages, or trades.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["GAME", "CHAT_MESSAGE", "TRADE"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "severity": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+        "status": { "type": "string", "enum": ["OPEN", "REVIEWING", "RESOLVED", "DISMISSED"] },
+        "moderatorNotes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "targetTitle", "reason", "severity", "status", "moderatorNotes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profiles indexed by UID"
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/FriendLink" },
+      "description": "Confirmed friend connections for a user"
+    },
+    "/users/{userId}/encrypted_backups/{backupId}": {
+      "schema": { "$ref": "#/entities/EncryptedBackupRecord" },
+      "description": "AES-256-GCM encrypted backup snapshots per user"
+    },
+    "/users/{userId}/sync_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/SyncDeviceRecord" },
+      "description": "Cross-platform sync device state per user"
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameProject" },
+      "description": "User-designed Roblox games and blueprints"
+    },
+    "/games/{gameId}/votes/{voterId}": {
+      "schema": { "$ref": "#/entities/GameVote" },
+      "description": "Community votes keyed by voter UID"
+    },
+    "/games/{gameId}/improvements/{improvementId}": {
+      "schema": { "$ref": "#/entities/GameImprovement" },
+      "description": "Collaborative improvement proposals on a game"
+    },
+    "/games/{gameId}/analytics/{metricId}": {
+      "schema": { "$ref": "#/entities/GameAnalyticsMetric" },
+      "description": "Developer analytics telemetry series per game"
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Pending and resolved friend requests"
+    },
+    "/chat_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/ChatRoom" },
+      "description": "Public and private in-game / creator chat channels"
+    },
+    "/chat_rooms/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages inside a room"
+    },
+    "/trades/{tradeId}": {
+      "schema": { "$ref": "#/entities/SecureTrade" },
+      "description": "Escrow-verified peer-to-peer asset trades"
+    },
+    "/cloud_assets/{assetId}": {
+      "schema": { "$ref": "#/entities/CloudAsset" },
+      "description": "Deduplicated and compressed cloud assets"
+    },
+    "/moderation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Moderation queue and safety reports"
+    }
+  }
+}

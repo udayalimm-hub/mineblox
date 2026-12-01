@@ -1,0 +1,6 @@
+{
+  "name": "Mineblox",
+  "description": "Roblox oyun tasarimi, topluluk oylamasi, gelistirici analitigi, guvenli ticaret, sohbet, bulut varlik yonetimi ve sifreli yedekleme platformu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
